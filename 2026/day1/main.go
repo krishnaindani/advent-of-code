@@ -1,21 +1,20 @@
 package main
 
 import (
-	"bufio"
 	"container/heap"
 	"fmt"
 	"log"
-	"os"
-	"strconv"
+
+	"github/krishnaindani/advent-of-code/utils"
 )
 
 func main() {
-	input, err := readInput()
+	input, err := utils.ReadInts(utils.InputFile())
 	if err != nil {
 		log.Fatal(err)
 	}
 	fmt.Println("partOne", partOne(input))
-	fmt.Println("partOne", partTwo(input))
+	fmt.Println("partTwo", partTwo(input))
 }
 
 func partOne(input []int) int {
@@ -82,37 +81,6 @@ func partTwo(input []int) int {
 	}
 
 	return ans
-}
-
-func readInput() ([]int, error) {
-
-	file, err := os.Open("data.txt")
-	if err != nil {
-		log.Printf("Couldn't open file: %v", err)
-		return nil, err
-	}
-
-	defer func(file *os.File) {
-		err := file.Close()
-		if err != nil {
-			log.Printf("unable to close file: %v", err)
-		}
-	}(file)
-
-	scanner := bufio.NewScanner(file)
-	input := make([]int, 0)
-
-	for scanner.Scan() {
-		line := scanner.Text()
-		i, err := strconv.Atoi(line)
-		if err != nil {
-			log.Printf("Couldn't parse %s: %v", line, err)
-			return nil, err
-		}
-		input = append(input, i)
-	}
-
-	return input, nil
 }
 
 type Item struct {
