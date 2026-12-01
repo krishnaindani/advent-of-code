@@ -15,6 +15,7 @@ func main() {
 		log.Fatal(err)
 	}
 	fmt.Println("partOne", partOne(input))
+	fmt.Println("partOne", partTwo(input))
 }
 
 func partOne(input []int) int {
@@ -32,6 +33,40 @@ func partOne(input []int) int {
 		heap.Push(&pq, &Item{
 			num:  k,
 			freq: v,
+			part: 1,
+		})
+
+		if pq.Len() > 3 {
+			heap.Pop(&pq)
+		}
+	}
+
+	ans := 1
+
+	for pq.Len() > 0 {
+		item := heap.Pop(&pq).(*Item)
+		ans *= item.num
+	}
+
+	return ans
+}
+
+func partTwo(input []int) int {
+
+	freq := make(map[int]int)
+
+	for _, n := range input {
+		freq[n]++
+	}
+
+	pq := make(PriorityQueue, 0)
+	heap.Init(&pq)
+
+	for k, v := range freq {
+		heap.Push(&pq, &Item{
+			num:  k,
+			freq: v,
+			part: 2,
 		})
 
 		if pq.Len() > 3 {
@@ -83,6 +118,7 @@ func readInput() ([]int, error) {
 type Item struct {
 	num  int
 	freq int
+	part int
 }
 
 type PriorityQueue []*Item
@@ -96,6 +132,9 @@ func (pq PriorityQueue) Swap(i, j int) {
 }
 
 func (pq PriorityQueue) Less(i, j int) bool {
+	if pq[i].part == 2 {
+		return pq[i].freq > pq[j].freq
+	}
 	return pq[i].freq < pq[j].freq
 }
 
