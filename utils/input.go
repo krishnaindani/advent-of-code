@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 	"strconv"
+	"strings"
 )
 
 const (
@@ -56,4 +57,13 @@ func ReadInts(path string) ([]int, error) {
 		ints = append(ints, n)
 	}
 	return ints, nil
+}
+
+func ReadString(path string) (string, error) {
+	lines, err := ReadLines(path)
+	if err != nil {
+		return "", err
+	}
+
+	return strings.Join(lines, "\n"), nil
 }
