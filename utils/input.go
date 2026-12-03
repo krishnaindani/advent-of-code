@@ -41,6 +41,21 @@ func ReadLines(path string) ([]string, error) {
 	return lines, scanner.Err()
 }
 
+func ReadMatrix(path string) ([][]string, error) {
+
+	lines, err := ReadLines(path)
+	if err != nil {
+		return nil, err
+	}
+
+	matrix := make([][]string, len(lines))
+	for i, line := range lines {
+		matrix[i] = strings.Split(line, "")
+	}
+
+	return matrix, nil
+}
+
 // ReadInts reads the file at path where each line is a single integer.
 func ReadInts(path string) ([]int, error) {
 	lines, err := ReadLines(path)
