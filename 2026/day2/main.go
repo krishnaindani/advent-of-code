@@ -68,7 +68,7 @@ func partTwo(word string) int {
 	chars := []byte{'r', 'v', 'b', 'g', 'y', 'o'}
 	last := byte('r')
 
-	for i := 0; i < len(chars); i++ {
+	for i := range chars {
 
 		if freq[chars[i]] == 0 {
 			continue
