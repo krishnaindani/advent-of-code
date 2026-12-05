@@ -82,3 +82,11 @@ func ReadString(path string) (string, error) {
 
 	return strings.Join(lines, "\n"), nil
 }
+
+func ReadStringsSplit(path string) ([]string, error) {
+	lines, err := ReadLines(path)
+	if err != nil {
+		return nil, err
+	}
+	return strings.Split(lines[0], ""), nil
+}
