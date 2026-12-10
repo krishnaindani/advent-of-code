@@ -90,3 +90,18 @@ func ReadStringsSplit(path string) ([]string, error) {
 	}
 	return strings.Split(lines[0], ""), nil
 }
+
+func ReadMatrixByte(path string) ([][]byte, error) {
+
+	lines, err := ReadLines(path)
+	if err != nil {
+		return nil, err
+	}
+
+	matrix := make([][]byte, len(lines))
+	for i, line := range lines {
+		matrix[i] = []byte(line)
+	}
+
+	return matrix, nil
+}
